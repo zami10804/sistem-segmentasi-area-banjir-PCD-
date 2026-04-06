@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MyPCD – Flood Area Segmentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <img src="{{ url_for('static', filename='images/MyPCD.png') }}" alt="Logo">
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}" class="nav-link">
+      <span class="nav-item">Home</span>
+    </a>
+    <a href="{{ url_for('results_list') }}" class="nav-link">
+      <span class="nav-item">Results</span>
+    </a>
+    <a href="https://github.com/sheeraard" class="nav-link">
+      <span class="nav-item">Github</span>
+    </a>
+    <!-- Contact button linking to WhatsApp -->
+    <a href="https://wa.me/0811202551" target="_blank" class="contact-btn">Contact</a>
+  </div>
+</div>
+
+
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Flood Area Segmentation Tool</h1>
+  <p>A simple flood area segmentation tool using classical image processing. Upload an image to preprocess, segment the flood region, and visualize both the mask and overlay, along with quantitative flood area analysis.</p>
+  <div class="start-btn">Start</div>
+</div>
+
+<!-- DATASETS TITLE -->
+<div class="datasets-title">
+  My Datasets
+</div>
+
+
+<!-- DATASETS -->
+<div class="dataset-section">
+  <div class="dataset-grid">
+    {% for d in datasets %}
+    <div class="dataset-card">
+      <span class="dataset-name">{{ d.name }}</span>
+      <span class="dataset-count">{{ d.count }} Images</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<!-- OVERLAY -->
+<div id="overlay" class="overlay hidden"></div>
+
+<!-- UPLOAD MODAL -->
+<div id="uploadModal" class="upload-modal hidden">
+  <h2>Upload Images</h2>
+
+<form id="uploadForm" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="dataset_name" id="datasetNameInput">
+
+    <div class="upload-box" id="uploadBox">
+      <img src="{{ url_for('static', filename='images/Group 27.png') }}" alt="Upload Icon">
+      <p>Choose images (.png, .jpg, .jpeg)</p>
+    </div>
+
+    <input type="file" id="fileInput" name="images" accept=".png,.jpg,.jpeg" multiple hidden>
+    
+    <div class="selection-info hidden" id="selectionInfo">
+      <span>Amount of images selected: </span>
+      <strong id="imageCount">0</strong>
+    </div>
+
+    <button type="submit" class="save-btn hidden" id="saveBtn">Save as Dataset</button>
+  </form>
+</div>
+
+<!-- DATASET NAME MODAL -->
+<div id="datasetModal" class="upload-modal hidden">
+  <h2>Save Dataset As</h2>
+
+  <input
+    type="text"
+    name="dataset_name"
+    id="datasetName"
+    placeholder="Dataset name"
+    required
+  >
+
+  <button class="save-btn" id="confirmSave">Confirm</button>
+</div>
+
+<!-- Floating modal for Run Process -->
+<div id="runModal" class="modal" data-current="">
+  <div class="modal-content">
+    <button id="closeRunModal" class="close-btn">&times;</button>
+    <h2 id="runModalTitle">Run process?</h2>
+    <p id="runModalDesc">Running process will lock PC</p>
+
+    <!-- Spinner -->
+    <div id="spinner" class="hidden">
+      <div class="loader"></div>
+      <span>Processing…</span>
+    </div>
+
+    <!-- Buttons -->
+    <button id="runBtn" class="btn">Run</button>
+    <button id="viewResultsBtn" class="btn hidden">View Results</button>
+
+    <div id="msg" class="message"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const startBtn = document.querySelector('.start-btn');
+  const overlay = document.getElementById('overlay');
+  const uploadModal = document.getElementById('uploadModal');
+  const datasetModal = document.getElementById('datasetModal');
+
+  const uploadBox = document.getElementById('uploadBox');
+  const fileInput = document.getElementById('fileInput');
+  const selectionInfo = document.getElementById('selectionInfo');
+  const imageCount = document.getElementById('imageCount');
+  const saveBtn = document.getElementById('saveBtn');
+
+  const confirmSave = document.getElementById('confirmSave');
+  const datasetName = document.getElementById('datasetName');
+  const datasetNameInput = document.getElementById('datasetNameInput');
+  const uploadForm = document.getElementById('uploadForm');
+
+  /* Open upload modal */
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      overlay.classList.remove('hidden');
+      uploadModal.classList.remove('hidden');
+    });
+  }
+
+  /* Open file picker */
+  if (uploadBox && fileInput) {
+    uploadBox.addEventListener('click', () => fileInput.click());
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      const count = fileInput.files.length;
+      if (count > 0) {
+        imageCount.textContent = count;
+        selectionInfo.classList.remove('hidden');
+        saveBtn.classList.remove('hidden');
+      }
+    });
+  }
+
+  /* Open dataset name modal instead of submit */
+  if (saveBtn) {
+    saveBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      uploadModal.classList.add('hidden');
+      datasetModal.classList.remove('hidden');
+    });
+  }
+
+  /* Confirm dataset save */
+  if (confirmSave) {
+    confirmSave.addEventListener('click', () => {
+      if (!datasetName.value.trim()) return;
+      datasetNameInput.value = datasetName.value.trim();
+      uploadForm.submit();
+    });
+  }
+
+  /* Close everything */
+  if (overlay) {
+    overlay.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      uploadModal.classList.add('hidden');
+      datasetModal.classList.add('hidden');
+    });
+  }
+
+// --- Run Process Modal ---
+const runModal = document.getElementById('runModal');
+const runBtn = document.getElementById('runBtn');
+const viewResultsBtn = document.getElementById('viewResultsBtn');
+const spinner = document.getElementById('spinner');
+const runModalTitle = document.getElementById('runModalTitle');
+const runModalDesc = document.getElementById('runModalDesc');
+const closeRunModal = document.getElementById('closeRunModal');
+
+// Run button triggers process
+if (runBtn) {
+  runBtn.addEventListener('click', async () => {
+    const datasetName = runModal.dataset.current;
+    if (!datasetName) return;
+
+    // Show spinner, disable run button
+    spinner.classList.remove('hidden');
+    runBtn.disabled = true;
+    runModalTitle.textContent = "Processing...";
+    runModalDesc.textContent = "Please wait while segmentation runs.";
+
+    try {
+      const response = await fetch('/run_process', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dataset_name: datasetName })
+      });
+
+      const result = await response.json();
+
+      if (result.status === "done") {
+        spinner.classList.add('hidden');
+        runModalTitle.textContent = "Segmentation Finished!";
+        runModalDesc.textContent = "You can now view the results.";
+        viewResultsBtn.classList.remove('hidden');
+      } else {
+        throw new Error(result.message || "Unknown error");
+      }
+
+    } catch (err) {
+      spinner.classList.add('hidden');
+      runModalTitle.textContent = "Error";
+      runModalDesc.textContent = err.message;
+      runBtn.disabled = false;
+    }
+  });
+}
+
+// View Results button redirects
+if (viewResultsBtn) {
+  viewResultsBtn.addEventListener('click', () => {
+    const datasetName = runModal.dataset.current;
+    if (datasetName) {
+      window.location.href = `/overview?dataset=${datasetName}`;
+    }
+  });
+}
+
+// Attach modal to dataset cards
+document.querySelectorAll('.dataset-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const datasetName = card.querySelector('.dataset-name').textContent.trim();
+    runModal.dataset.current = datasetName;  // now this works
+    runModal.classList.add('show');
+
+    // Reset modal state
+    spinner.classList.add('hidden');
+    runBtn.disabled = false;
+    viewResultsBtn.classList.add('hidden');
+    runModalTitle.textContent = "Run process?";
+    runModalDesc.textContent = "Running process will lock PC";
+  });
+});
+
+// Close modal when clicking outside
+runModal.addEventListener('click', (e) => {
+  if (e.target === runModal) runModal.classList.remove('show');
+});
+
+// Close modal via X button
+closeRunModal.addEventListener('click', () => runModal.classList.remove('show'));
+});
+</script>
+
+
+
+</body>
+</html>

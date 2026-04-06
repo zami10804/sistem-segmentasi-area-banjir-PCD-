@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ current_image }} Details{% endblock %}
+
+{% block content %}
+<div class="sidebar">
+    <h3>Images</h3>
+    <ul>
+        {% for img in images %}
+            <li><a href="{{ url_for('image_detail', img_name=img) }}">{{ img }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="main-content">
+    <h2>Data for {{ current_image }}</h2>
+    <p>IoU: {{ data['area_fraction'] }}</p>
+    <p>Dice: {{ data['area_fraction'] }}</p>
+    <p>Pixel Accuracy: {{ data['area_fraction'] }}</p>
+
+    <h3>Images</h3>
+    <img src="{{ orig_img }}" width="300">
+    <img src="{{ overlay_img }}" width="300">
+
+    <div class="navigation">
+        {% if prev_img %}
+            <a href="{{ url_for('image_detail', img_name=prev_img) }}">← Prev</a>
+        {% endif %}
+        {% if next_img %}
+            <a href="{{ url_for('image_detail', img_name=next_img) }}">Next →</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

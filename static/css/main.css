@@ -1,0 +1,362 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #f4f7fb;
+  color: #111;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: white;
+}
+
+.nav-left img {
+  height: 40px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right a,
+.nav-right span {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #888;
+}
+
+.nav-right a .nav-item {
+  color: #888;
+  transition: color 0.2s;
+}
+
+.nav-right a:hover .nav-item {
+  color: #111;
+}
+
+.contact-btn {
+  border: 1px solid #111;
+  padding: 8px 16px;
+  border-radius: 10px;
+  margin-left: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.contact-btn:hover {
+  background: #111;
+  color: white;
+}
+
+
+
+/* ====== HERO ====== */
+.hero {
+  max-width: 1300px;
+  margin: 80px auto;
+  background: linear-gradient(135deg, #151944, #26307A, #181E4E);
+  border-radius: 28px;
+  padding: 96px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 800px;
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.95;
+  margin-bottom: 48px;
+}
+
+/* ====== START BUTTON ====== */
+.start-btn {
+  padding: 18px 56px;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #1e40af;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ====== OVERLAY ====== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+}
+
+/* ====== UPLOAD MODAL ====== */
+.upload-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 24px;
+  width: 420px;
+  text-align: center;
+  z-index: 60;
+}
+
+.upload-modal h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+/* Upload box */
+.upload-box {
+  border: 2px dashed #c7cdd9;
+  border-radius: 18px;
+  padding: 40px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-box:hover {
+  background: #f4f7fb;
+  border-color: #1e40af;
+}
+
+.upload-box img {
+  width: 64px;
+  margin-bottom: 16px;
+}
+
+.upload-box p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Utility */
+.hidden {
+  display: none;
+}
+
+.selection-info {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;       /* make it span full container */
+  text-align: center; /* center inline content */
+}
+
+
+
+.save-btn {
+  margin-top: 24px;
+  padding: 12px 36px;
+  border-radius: 24px;
+  background: #1e40af;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #3b60d6;
+}
+
+/* ===== DATASETS ===== */
+.datasets-title {
+  max-width: 1100px;
+  margin: 40px auto 20px; /* already centers block */
+  font-size: 24px;
+  font-weight: 600;
+  color: #111;
+  text-align: center;       /* 🔹 add this */
+}
+
+
+/* Grid: 3 per row */
+.dataset-grid {
+  max-width: 1300px;
+  margin: 0 auto 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+
+/* Card */
+.dataset-card {
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  display: flex;           /* make card a flex container */
+  flex-direction: column;  /* stack name and count vertically */
+  justify-content: center; /* center vertically in card */
+  align-items: center;     /* center horizontally in card */
+  text-align: center;      /* ensure inline text is centered */
+}
+
+
+.dataset-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dataset-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.dataset-count {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+
+/* Modal background */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6); /* darken background */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn:disabled {
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  cursor: not-allowed;
+}
+
+.message {
+  margin-top: 15px;
+  color: #333;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111; /* optional: match text color */
+}
+
+.modal.show {
+  display: flex; /* flex centers modal */
+}
+
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #6366f1; /* Primary color */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hidden { display: none; }
+.show { display: block; }
+
+.metrics-box {
+    position: static; /* was absolute */
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+/* Center the main content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.results-list {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111;
+    text-align: center;
+}

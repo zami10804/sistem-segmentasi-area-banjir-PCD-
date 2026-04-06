@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MyPCD – Dataset List</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+<style>
+/* ---------------- GLOBAL ---------------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  background: #f8fafc; /* Warna background disamakan */
+  color: #1e293b;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 40px; background: white; border-bottom: 1px solid #eee;
+}
+.nav-left img { height: 40px; }
+.nav-right { display: flex; align-items: center; }
+.nav-link span { margin: 0 15px; text-decoration: none; color: #64748b; font-weight: 600; }
+.nav-link:hover span { color: #2563eb; }
+.contact-btn {
+  border: 1px solid #1e293b; padding: 8px 16px; border-radius: 8px;
+  margin-left: 15px; text-decoration: none; color: #1e293b; font-weight: 600; transition: 0.2s;
+}
+.contact-btn:hover { background: #1e293b; color: white; }
+
+/* ---------------- LAYOUT ---------------- */
+.container {
+  max-width: 1200px; margin: 40px auto; padding: 0 40px;
+}
+
+.page-header {
+  text-align: center; margin-bottom: 40px;
+}
+.page-header h1 {
+  font-size: 28px; font-weight: 700; color: #1e293b; margin: 0;
+}
+.page-header p {
+  color: #64748b; margin-top: 8px;
+}
+
+/* ---------------- DATASET GRID ---------------- */
+.dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Menggunakan tag <a> agar UX lebih baik (bisa klik kanan) */
+.dataset-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dataset-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  border-color: #2563eb;
+}
+
+/* Icon Folder Kecil */
+.card-icon {
+  font-size: 40px; margin-bottom: 15px;
+}
+
+.dataset-name {
+  font-weight: 700; font-size: 18px; color: #1e293b;
+  margin-bottom: 5px; word-break: break-word;
+}
+
+.dataset-count {
+  font-size: 14px; color: #64748b;
+  background: #f1f5f9; padding: 4px 12px; border-radius: 20px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <img src="{{ url_for('static', filename='images/MyPCD.png') }}" alt="Logo">
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}" class="nav-link"><span class="nav-item">Home</span></a>
+    <a href="{{ url_for('results_list') }}" class="nav-link"><span class="nav-item">Results</span></a>
+    <a href="https://github.com/sheeraard" class="nav-link"><span class="nav-item">Github</span></a>
+    <a href="https://wa.me/0811202551" target="_blank" class="contact-btn">Contact</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Processed Datasets</h1>
+    <p>Select a dataset to view statistics and segmentation results.</p>
+  </div>
+
+  <div class="dataset-grid">
+    {% if datasets|length == 0 %}
+      <div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 40px;">
+        <h3>No datasets found.</h3>
+        <p>Please go to <a href="{{ url_for('index') }}" style="color:#2563eb;">Home</a> and upload images first.</p>
+      </div>
+    {% else %}
+      {% for d in datasets %}
+      <a href="{{ url_for('overview') }}?dataset={{ d.name }}" class="dataset-card">
+        <div class="card-icon">📂</div>
+        <div class="dataset-name">{{ d.name }}</div>
+        <div class="dataset-count">{{ d.count }} Images Processed</div>
+      </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dataset Results{% endblock %}
+
+{% block content %}
+<h1>Dataset Results</h1>
+<div class="dataset-container">
+    <ul>
+        {% for img in images %}
+            <li><a href="{{ url_for('image_detail', img_name=img) }}">{{ img }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+
+<h2>Pixel Accuracy Histogram</h2>
+<img src="{{ hist_plot }}" width="600">
+{% endblock %}
